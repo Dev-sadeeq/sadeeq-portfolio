@@ -49,7 +49,7 @@ export default function Hero() {
 
           <motion.h1
             variants={itemVariants}
-            className="font-agrave max-w-3xl text-4xl font-bold leading-[1.05] tracking-normal sm:text-6xl lg:text-7xl"
+            className="font-shantel max-w-3xl text-4xl font-bold leading-[1.05] tracking-normal sm:text-6xl lg:text-7xl"
           >
             I BUILD
             <br />
