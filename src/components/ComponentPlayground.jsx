@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { ChevronDown, ArrowUpRight, Check } from "lucide-react";
 
@@ -81,10 +82,11 @@ export default function ComponentPlayground() {
       {balloons.length > 0 && (
         <div
           className="pointer-events-none fixed inset-0 z-100 overflow-hidden"
+          role="group"
           aria-label="Balloon celebration"
         >
           {/* Live score */}
-          <div className="celebration-score">
+          <div className="celebration-score" aria-live="polite">
             <span>🎈 POPPED</span>
             <strong>{poppedCount} / 20</strong>
           </div>
@@ -166,6 +168,7 @@ export default function ComponentPlayground() {
         </div>
       )}
 
+      {/* Playground introduction */}
       <div className="mb-10">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
           Interactive playground
@@ -182,12 +185,14 @@ export default function ComponentPlayground() {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        <div className="rounded-2xl border border-current/10 p-6 sm:p-8">
+        {/* Interactive button */}
+        <div className="rounded-lg border border-current/10 p-6 sm:p-8">
           <div className="mb-8 flex items-center justify-between">
             <div>
               <p className="text-xs uppercase tracking-widest text-accent">
                 Button
               </p>
+
               <h4 className="mt-2 font-heading text-lg font-semibold">
                 Interactive button
               </h4>
@@ -196,11 +201,11 @@ export default function ComponentPlayground() {
             <ArrowUpRight className="text-(--text-muted)" size={20} />
           </div>
 
-          <div className="flex min-h-32 flex-col items-center justify-center gap-4 rounded-xl bg-current/3 p-5">
+          <div className="flex min-h-32 flex-col items-center justify-center gap-4 rounded-md bg-current/3 p-5">
             <button
               type="button"
               onClick={handleCelebrate}
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#101010] transition-all hover:scale-105 hover:bg-white active:scale-95"
+              className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#101010] transition-all hover:scale-105 hover:bg-white active:scale-95"
             >
               {buttonClicked ? (
                 <>
@@ -220,12 +225,14 @@ export default function ComponentPlayground() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-current/10 p-6 sm:p-8">
+        {/* Toggle switch */}
+        <div className="rounded-lg border border-current/10 p-6 sm:p-8">
           <div className="mb-8 flex items-center justify-between">
             <div>
               <p className="text-xs uppercase tracking-widest text-accent">
                 Toggle
               </p>
+
               <h4 className="mt-2 font-heading text-lg font-semibold">
                 Toggle switch
               </h4>
@@ -234,7 +241,7 @@ export default function ComponentPlayground() {
             <ArrowUpRight className="text-(--text-muted)" size={20} />
           </div>
 
-          <div className="flex min-h-32 items-center justify-between rounded-xl bg-current/3 p-5">
+          <div className="flex min-h-32 items-center justify-between rounded-md bg-current/3 p-5">
             <div>
               <p className="font-semibold">Notifications</p>
               <p className="mt-1 text-xs text-(--text-muted)">
@@ -265,12 +272,14 @@ export default function ComponentPlayground() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-current/10 p-6 sm:col-span-2 sm:p-8">
+        {/* Accordion */}
+        <div className="rounded-lg border border-current/10 p-6 sm:col-span-2 sm:p-8">
           <div className="mb-8 flex items-center justify-between">
             <div>
               <p className="text-xs uppercase tracking-widest text-accent">
                 Accordion
               </p>
+
               <h4 className="mt-2 font-heading text-lg font-semibold">
                 Expandable content
               </h4>
@@ -279,7 +288,7 @@ export default function ComponentPlayground() {
             <ArrowUpRight className="text-(--text-muted)" size={20} />
           </div>
 
-          <div className="rounded-xl bg-current/3 p-5">
+          <div className="rounded-md bg-current/3 p-5">
             <button
               type="button"
               aria-expanded={isExpanded}

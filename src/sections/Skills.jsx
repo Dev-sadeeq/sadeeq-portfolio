@@ -1,3 +1,4 @@
+
 import ComponentPlayground from "../components/ComponentPlayground";
 import {
   SiHtml5,
@@ -38,16 +39,16 @@ const skillGroups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="overflow-hidden py-16">
+    <section id="skills" className="overflow-hidden py-20">
       <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
           My toolkit
         </p>
 
-        <h2 className="font-heading text-4xl font-bold sm:text-5xl lg:text-6xl">
+        <h2 className="font-display text-5xl font-normal leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
           TOOLS OF
           <br />
-          <span className="text-accent">THE TRADE.</span>
+          THE TRADE.
         </h2>
 
         <p className="mt-6 max-w-xl leading-8 text-(--text-muted)">
@@ -56,6 +57,7 @@ export default function Skills() {
         </p>
       </div>
 
+      {/* Skills marquee */}
       <div className="skills-marquee mt-16" aria-label="Technologies and tools">
         <div className="skills-track skills-track-left">
           {[...technologies, ...technologies].map(
@@ -63,7 +65,7 @@ export default function Skills() {
               <div
                 key={`left-${name}-${index}`}
                 aria-hidden={index >= technologies.length}
-                className="flex min-w-48 items-center gap-4 rounded-xl border border-current/10 bg-(--bg-primary) px-6 py-7 transition-colors duration-300 hover:border-accent/50"
+                className="flex min-w-48 items-center gap-4 rounded-lg border border-current/10 bg-(--bg-primary) px-6 py-7 transition-colors duration-300 hover:border-accent/50"
               >
                 <Icon className="text-3xl text-accent" />
                 <span className="font-heading text-sm font-semibold">
@@ -80,7 +82,7 @@ export default function Skills() {
               <div
                 key={`right-${name}-${index}`}
                 aria-hidden={index >= technologies.length}
-                className="flex min-w-48 items-center gap-4 rounded-xl border border-current/10 bg-(--bg-primary) px-6 py-7 transition-colors duration-300 hover:border-accent/50"
+                className="flex min-w-48 items-center gap-4 rounded-lg border border-current/10 bg-(--bg-primary) px-6 py-7 transition-colors duration-300 hover:border-accent/50"
               >
                 <Icon className="text-3xl text-accent" />
                 <span className="font-heading text-sm font-semibold">
@@ -92,6 +94,7 @@ export default function Skills() {
         </div>
       </div>
 
+      {/* Core skills */}
       <div className="mx-auto mt-24 max-w-7xl px-6 md:px-10 lg:px-16">
         <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -113,10 +116,10 @@ export default function Skills() {
         <div className="grid gap-5 md:grid-cols-3">
           {skillGroups.map((group) => (
             <div
-              key={group.number}
-              className="rounded-2xl border border-current/10 bg-(--bg-primary) p-7 transition-colors duration-300 hover:border-accent/50"
+              key={group.title}
+              className="rounded-lg border border-current/10 bg-(--bg-primary) p-7 transition-colors duration-300 hover:border-accent/50"
             >
-              <h4 className="mb-7 mt-6 font-heading text-xl font-bold">
+              <h4 className="mb-6 font-heading text-xl font-bold">
                 {group.title}
               </h4>
 
@@ -124,7 +127,7 @@ export default function Skills() {
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full border border-current/10 px-3 py-2 text-xs text-(--text-muted)"
+                    className="rounded-md border border-current/10 px-3 py-2 text-xs text-(--text-muted)"
                   >
                     {skill}
                   </span>
@@ -136,6 +139,7 @@ export default function Skills() {
       </div>
 
       <div className="mx-auto mt-24 h-px max-w-7xl bg-current/10" />
+
       <ComponentPlayground />
     </section>
   );

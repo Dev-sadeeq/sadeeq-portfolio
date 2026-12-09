@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -6,7 +7,9 @@
   --color-dark-text: #f3f0e9;
   --color-light-bg: #f5f3ef;
   --color-light-text: #171717;
---font-shantel: "Shantel Sans", cursive, sans-serif;
+
+  --font-shantel: "Shantel Sans", cursive, sans-serif;
+  --font-display: "Instrument Serif", serif;
   --font-heading: "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;
 }
@@ -17,10 +20,8 @@
   --bg-primary: #101010;
   --text-primary: #f3f0e9;
   --text-muted: #a5a5a5;
-
-  --grid-line: rgba(255, 255, 255, 0.035);
-  --grid-glow: rgba(255, 138, 69, 0.045);
-  --grid-size: 180px;
+  --border-color: rgba(243, 240, 233, 0.12);
+  --card-bg: #171717;
 }
 
 :root[data-theme="light"] {
@@ -29,9 +30,8 @@
   --bg-primary: #f5f3ef;
   --text-primary: #171717;
   --text-muted: #626262;
-
-  --grid-line: rgba(23, 23, 23, 0.055);
-  --grid-glow: rgba(255, 138, 69, 0.025);
+  --border-color: rgba(23, 23, 23, 0.12);
+  --card-bg: #ffffff;
 }
 
 * {
@@ -45,30 +45,7 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-
   background-color: var(--bg-primary);
-  background-image:
-    radial-gradient(
-      circle at 50% 0%,
-      var(--grid-glow),
-      transparent 55%
-    ),
-    linear-gradient(
-      to right,
-      var(--grid-line) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      var(--grid-line) 1px,
-      transparent 1px
-    );
-
-  background-size:
-    auto,
-    var(--grid-size) var(--grid-size),
-    var(--grid-size) var(--grid-size);
-
   color: var(--text-primary);
   font-family: var(--font-body);
 
@@ -89,8 +66,7 @@ body {
   color: var(--color-accent);
 }
 
-
-
+/* Skills marquee */
 .skills-marquee {
   display: flex;
   flex-direction: column;
@@ -142,7 +118,6 @@ body {
     animation: none;
   }
 }
-
 
 /* Balloon celebration */
 .celebration-balloon {
@@ -329,7 +304,6 @@ body {
   }
 }
 
-
 /* Live balloon score */
 .celebration-score {
   position: fixed;
@@ -426,8 +400,13 @@ body {
 }
 
 @keyframes hurray-appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes hurray-pop {

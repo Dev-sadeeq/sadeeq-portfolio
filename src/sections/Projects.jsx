@@ -49,17 +49,17 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="mx-auto max-w-7xl px-6 py-16 md:px-10 lg:px-16"
+      className="mx-auto max-w-7xl px-6 py-20 md:px-10 lg:px-16"
     >
       <div className="mb-16">
         <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
           Selected work
         </p>
 
-        <h2 className="font-heading text-4xl font-bold sm:text-5xl lg:text-6xl">
+        <h2 className="font-display text-5xl font-normal leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
           THINGS I'VE
           <br />
-          <span className="text-accent">BUILT.</span>
+          BUILT.
         </h2>
 
         <p className="mt-6 max-w-xl leading-8 text-(--text-muted)">
@@ -74,8 +74,8 @@ export default function Projects() {
             key={project.name}
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.7 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
             className="flex min-w-0 flex-col"
           >
             {/* Project screenshot */}
@@ -84,7 +84,7 @@ export default function Projects() {
               <motion.div
                 initial={{ opacity: 1 }}
                 whileInView={{ opacity: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: 3.5, duration: 0.5 }}
                 className="absolute left-[28%] top-0 h-12 w-px bg-white/50"
               />
@@ -93,7 +93,7 @@ export default function Projects() {
               <motion.div
                 initial={{ opacity: 1 }}
                 whileInView={{ opacity: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: 3.5, duration: 0.5 }}
                 className="absolute right-[28%] top-0 h-12 w-px bg-white/50"
               />
@@ -106,18 +106,19 @@ export default function Projects() {
                   y: [-180, 12, -5, 0],
                   rotate: [-9, 4, -2, 0],
                 }}
-                viewport={{ once: false, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{
                   duration: 1.5,
                   times: [0, 0.65, 0.85, 1],
                   ease: ["easeIn", "easeOut", "easeInOut"],
                 }}
-                className="group relative flex aspect-4/3 origin-top items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#181818] transition-colors duration-500 hover:border-accent/40"
+                className="group relative flex aspect-4/3 origin-top items-center justify-center overflow-hidden rounded-lg border border-current/10 bg-(--card-bg) transition-colors duration-500 hover:border-accent/40"
               >
                 <img
                   src={project.image}
                   alt={`${project.name} website preview`}
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
               </motion.div>
@@ -142,7 +143,7 @@ export default function Projects() {
                 {project.technologies.map((technology) => (
                   <span
                     key={technology}
-                    className="rounded-full border border-current/15 px-4 py-2 text-xs text-(--text-muted)"
+                    className="rounded-md border border-current/15 px-3 py-2 text-xs text-(--text-muted)"
                   >
                     {technology}
                   </span>
@@ -156,8 +157,8 @@ export default function Projects() {
                     <a
                       href={project.live}
                       target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-accent"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold underline decoration-transparent underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                     >
                       Live preview
                       <ArrowUpRight size={17} />
@@ -168,8 +169,8 @@ export default function Projects() {
                     <a
                       href={project.github}
                       target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-semibold transition-colors hover:text-accent"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-semibold underline decoration-transparent underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                     >
                       Source code
                       <ArrowUpRight size={17} />

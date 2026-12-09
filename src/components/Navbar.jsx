@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Menu, X, Sun, Moon, ArrowUpRight, Download } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
@@ -19,8 +20,9 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full px-5 pt-5 md:px-10">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-xl border border-current/10 bg-(--bg-primary)/80 px-5 py-3 shadow-lg backdrop-blur-xl md:px-7">
+    <header className="sticky top-0 z-50 w-full pt-5 border-b border-current/10 bg-(--bg-primary)/95 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between border-b border-current/10 px-5 py-4 md:px-10">
+        {/* Logo */}
         <a
           href="#home"
           onClick={closeMenu}
@@ -30,28 +32,32 @@ export default function Navbar() {
           SaDeEq
         </a>
 
-        <div className="hidden items-center gap-1 rounded-xl border border-current/10 p-1 lg:flex">
+        {/* Desktop Navigation */}
+        <div className="hidden items-center gap-6 lg:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="rounded-md px-4 py-2 text-xs font-medium uppercase tracking-widest transition-colors hover:bg-accent hover:text-black"
+              className="nav-link hover:text-accent"
             >
               {link.name}
             </a>
           ))}
         </div>
 
+        {/* Navigation Actions */}
         <div className="flex items-center gap-3">
+          {/* Theme Toggle */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            className="rounded-full border border-current/15 p-2.5 transition-colors hover:border-accent hover:text-accent"
+            className="rounded-md border border-current/15 p-2.5 transition-colors hover:border-accent hover:text-accent"
           >
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
+          {/* Resume */}
           <a
             href="/Yahaya-Sadeeq-Resume.pdf"
             download="Yahaya-Sadeeq-Resume.pdf"
@@ -61,6 +67,7 @@ export default function Navbar() {
             <Download size={15} />
           </a>
 
+          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -69,40 +76,41 @@ export default function Navbar() {
             }
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
-            className="rounded-full border border-current/15 p-2.5 transition-colors hover:border-accent hover:text-accent lg:hidden"
+            className="rounded-md border border-current/15 p-2.5 transition-colors hover:border-accent hover:text-accent lg:hidden"
           >
             {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </nav>
 
+      {/* Mobile Navigation */}
       <div
         id="mobile-navigation"
         inert={!isMenuOpen}
-        className={`mx-auto mt-3 max-w-7xl overflow-hidden rounded-2xl border border-current/10 bg-(--bg-primary)/95 shadow-xl backdrop-blur-xl transition-all duration-300 lg:hidden ${
+        className={`overflow-hidden border-t border-current/10 transition-all duration-300 lg:hidden ${
           isMenuOpen
             ? "visible max-h-96 opacity-100"
-            : "invisible max-h-0 opacity-0"
+            : "invisible max-h-0 opacity-0 border-t-0"
         }`}
       >
-        <div className="flex flex-col gap-1 p-4">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 md:px-10">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className="rounded-xl px-4 py-4 text-sm font-medium uppercase tracking-widest transition-colors hover:bg-accent hover:text-black"
+              className="rounded-md px-4 py-3 text-sm font-medium uppercase tracking-widest transition-colors hover:bg-accent hover:text-black"
             >
               {link.name}
             </a>
           ))}
 
-          <div className="mt-2 grid grid-cols-2 gap-3">
+          <div className="mt-3 grid grid-cols-2 gap-3">
             <a
               href="/Yahaya-Sadeeq-Resume.pdf"
               download="Yahaya-Sadeeq-Resume.pdf"
               onClick={closeMenu}
-              className="flex items-center justify-center gap-2 rounded-xl bg-accent px-3 py-4 text-xs font-semibold uppercase tracking-wider text-black transition-transform hover:-translate-y-0.5"
+              className="flex items-center justify-center gap-2 rounded-md bg-accent px-3 py-3 text-xs font-semibold uppercase tracking-wider text-black transition-transform hover:-translate-y-0.5"
             >
               Resume
               <Download size={16} />
@@ -111,7 +119,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={closeMenu}
-              className="flex items-center justify-center gap-2 rounded-xl border border-accent px-3 py-4 text-xs font-semibold uppercase tracking-wider text-accent transition-colors hover:bg-accent hover:text-black"
+              className="flex items-center justify-center gap-2 rounded-md border border-current/15 px-3 py-3 text-xs font-semibold uppercase tracking-wider transition-colors hover:border-accent hover:text-accent"
             >
               Contact
               <ArrowUpRight size={16} />

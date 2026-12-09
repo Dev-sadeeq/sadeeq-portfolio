@@ -44,12 +44,12 @@ export default function Hero() {
             variants={itemVariants}
             className="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-accent"
           >
-            Junior Frontend Developer
+            Frontend Developer
           </motion.p>
 
           <motion.h1
             variants={itemVariants}
-            className="font-heading max-w-3xl text-4xl font-bold leading-[1.05] tracking-normal sm:text-6xl lg:text-7xl"
+            className="font-display max-w-3xl text-6xl font-normal leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl"
           >
             I BUILD
             <br />
@@ -62,15 +62,14 @@ export default function Hero() {
             variants={itemVariants}
             className="mt-7 max-w-lg text-base leading-8 text-(--text-muted) sm:text-lg"
           >
-            Hi there, welcome to my page! I'm{" "}
-            <span className="font-semibold text-(--text-primary)">
+            I'm                                      
+             <span className="font-semibold text-(--text-primary) pl-1">
               Yahaya Sadeeq
             </span>
-            , a junior frontend developer building responsive, interactive, and
-            user-friendly digital experiences. I work with HTML, CSS,
-            JavaScript, React, and Tailwind CSS, turning ideas into functional
-            web interfaces with a focus on thoughtful design, clean code, and
-            attention to detail.
+            , a frontend developer building responsive and interactive web
+            experiences with HTML, CSS, JavaScript, React, and Tailwind CSS.
+            I care about clean code, thoughtful design, and creating interfaces
+            that are intuitive to use.
           </motion.p>
 
           <motion.div
@@ -79,7 +78,7 @@ export default function Hero() {
           >
             <a
               href="#projects"
-              className="inline-flex items-center gap-3 rounded-full bg-accent px-6 py-4 text-xs font-bold uppercase tracking-wider text-black transition-transform hover:-translate-y-1"
+              className="inline-flex items-center gap-3 rounded-md bg-accent px-6 py-4 text-xs font-bold uppercase tracking-wider text-black transition-transform hover:-translate-y-1"
             >
               View my work
               <ArrowUpRight size={17} />
@@ -87,7 +86,7 @@ export default function Hero() {
 
             <a
               href="#contact"
-              className="rounded-full border border-current/20 px-6 py-4 text-xs font-semibold uppercase tracking-wider transition-colors hover:border-accent hover:text-accent"
+              className="rounded-md border border-current/20 px-6 py-4 text-xs font-semibold uppercase tracking-wider transition-colors hover:border-accent hover:text-accent"
             >
               Get in touch
             </a>

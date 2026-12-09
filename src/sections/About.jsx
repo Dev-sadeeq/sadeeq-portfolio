@@ -1,3 +1,4 @@
+
 import { motion } from "motion/react";
 
 const fadeUp = {
@@ -13,7 +14,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative mx-auto max-w-7xl px-6 py-16 md:px-10 lg:px-16"
+      className="relative mx-auto max-w-7xl px-6 py-20 md:px-10 lg:px-16"
     >
       <div className="grid gap-12 md:grid-cols-2 md:gap-20">
         <motion.div
@@ -23,15 +24,15 @@ export default function About() {
           viewport={{ once: true, amount: 0.3 }}
         >
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
-            About me / 01
+            About me
           </p>
 
-          <h2 className="font-heading text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+          <h2 className="font-display text-5xl font-normal leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
             MORE THAN JUST
             <br />
             WRITING
             <br />
-            <span className="text-accent">CODE.</span>
+            CODE.
           </h2>
         </motion.div>
 
@@ -41,18 +42,20 @@ export default function About() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
           transition={{ delay: 0.2 }}
-          className="flex flex-col justify-center"
+          className="flex max-w-xl flex-col justify-center"
         >
           <p className="mb-6 text-lg leading-8 text-(--text-muted)">
-            I'm a junior frontend developer who enjoys turning ideas into
-            responsive, interactive and user-friendly digital experiences.
+            I'm a frontend developer who enjoys the space where design meets
+            problem-solving. I like turning ideas into responsive interfaces
+            that are both visually engaging and easy to use.
           </p>
 
           <p className="mb-8 text-base leading-8 text-(--text-muted)">
-            My focus goes beyond making interfaces look good. I care about how
-            they work, how they adapt across devices and how people experience
-            them. I enjoy exploring new technologies, solving problems and
-            paying attention to thae details that make a product feel complete.
+            I'm particularly interested in the details that make a digital
+            experience feel right thoughtful layouts, smooth interactions,
+            accessibility, and how an interface adapts across devices. I'm
+            always learning, experimenting, and looking for better ways to
+            bring ideas to life.
           </p>
 
           <a

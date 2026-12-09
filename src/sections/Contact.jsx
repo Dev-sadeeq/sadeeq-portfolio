@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { motion } from "motion/react";
 import { ArrowUpRight, Mail } from "lucide-react";
@@ -34,11 +35,11 @@ function HangingCard({ children }) {
           times: [0, 0.65, 0.85, 1],
           ease: ["easeIn", "easeOut", "easeInOut"],
         }}
-        className="group relative flex h-full min-h-85 flex-col overflow-hidden rounded-2xl border border-current/10 bg-(--bg-primary) p-7 text-(--text-primary) shadow-lg transition-colors duration-500 hover:border-accent/50 sm:p-9"
+        className="group relative flex h-full min-h-85 flex-col overflow-hidden rounded-lg border border-current/10 bg-(--bg-primary) p-7 text-(--text-primary) transition-colors duration-500 hover:border-accent/50 sm:p-9"
       >
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,138,69,0.10),transparent_65%)]" />
-
-        <div className="relative flex h-full flex-col">{children}</div>
+        <div className="relative flex h-full flex-col">
+          {children}
+        </div>
       </motion.div>
     </div>
   );
@@ -89,13 +90,13 @@ function Contact() {
       <div className="mb-16 grid gap-8 md:grid-cols-2 md:items-end">
         <div>
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
-            Get in touch / 04
+            Get in touch
           </p>
 
-          <h2 className="font-heading text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl">
+          <h2 className="font-display text-5xl font-normal leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
             LET'S WORK
             <br />
-            <span className="text-accent">TOGETHER.</span>
+            TOGETHER.
           </h2>
         </div>
 
@@ -115,7 +116,9 @@ function Contact() {
             <Mail size={25} className="text-accent" />
           </div>
 
-          <h3 className="mb-3 font-heading text-3xl font-bold">Let's talk.</h3>
+          <h3 className="mb-3 font-heading text-3xl font-bold">
+            Let's talk.
+          </h3>
 
           <p className="mb-8 text-sm leading-7 text-(--text-muted)">
             Got an opportunity, project or question? Send me an email.
@@ -127,15 +130,16 @@ function Contact() {
 
           <div className="mt-auto flex flex-wrap gap-3">
             <button
+              type="button"
               onClick={() => handleCopy(email, "email")}
-              className="border border-current/20 px-5 py-3 text-xs font-semibold uppercase tracking-wider transition-colors hover:border-accent hover:text-accent"
+              className="rounded-md border border-current/20 px-5 py-3 text-xs font-semibold uppercase tracking-wider transition-colors hover:border-accent hover:text-accent"
             >
               {copied === "email" ? "Copied!" : "Copy email"}
             </button>
 
             <a
               href={`mailto:${email}`}
-              className="inline-flex items-center gap-2 bg-accent px-5 py-3 text-xs font-bold uppercase tracking-wider text-dark-bg transition-colors hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-xs font-bold uppercase tracking-wider text-dark-bg transition-colors hover:bg-white"
             >
               Send email
               <ArrowUpRight size={16} />
@@ -169,16 +173,17 @@ function Contact() {
 
           <div className="mt-auto flex flex-wrap gap-3">
             <button
-              onClick={() => handleCopy(whatsapp, "phone")}
-              className="border border-current/20 px-5 py-3 text-xs font-semibold uppercase tracking-wider transition-colors hover:border-accent hover:text-accent"
+              type="button"
+              onClick={() => handleCopy(whatsapp, "whatsapp")}
+              className="rounded-md border border-current/20 px-5 py-3 text-xs font-semibold uppercase tracking-wider transition-colors hover:border-accent hover:text-accent"
             >
-              {copied === "phone" ? "Copied!" : "Copy number"}
+              {copied === "whatsapp" ? "Copied!" : "Copy WhatsApp"}
             </button>
 
             <a
-              href="https://wa.me/+2349129421274"
+              href="https://wa.me/2349129421274"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#1DA851]"
             >
               Chat on WhatsApp
@@ -217,12 +222,12 @@ function Contact() {
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="text-sm text-(--text-muted)">Availability</span>
-              <span className="border border-accent/50 px-3 py-2 text-xs font-semibold text-accent">
+              <span className="rounded-md border border-accent/50 px-3 py-2 text-xs font-semibold text-accent">
                 Remote · Worldwide
               </span>
             </div>
 
-            <div className="inline-flex border border-current/15 px-3 py-2 text-xs text-(--text-muted)">
+            <div className="inline-flex rounded-md border border-current/15 px-3 py-2 text-xs text-(--text-muted)">
               <span className="mr-2 text-accent">●</span>
               Fast response (&lt;24h)
             </div>
@@ -251,11 +256,11 @@ function Contact() {
                 key={social.name}
                 href={social.url}
                 target="_blank"
-                rel="noreferrer"
-                className="group/link flex items-center justify-between border border-current/15 px-5 py-4 transition-colors hover:border-accent"
+                rel="noopener noreferrer"
+                className="group/link flex items-center justify-between rounded-md border border-current/15 px-5 py-4 transition-colors hover:border-accent"
               >
                 <div className="flex items-center gap-4">
-                  <span className="grid size-9 place-items-center border border-current/15 font-heading text-xs font-bold text-accent">
+                  <span className="grid size-9 place-items-center rounded-md border border-current/15 font-heading text-xs font-bold text-accent">
                     {social.mark}
                   </span>
 
