@@ -9,7 +9,7 @@ const projects = [
     description:
       "A responsive audio equipment store with product browsing, cart management, checkout and order confirmation.",
     technologies: ["React", "Tailwind CSS", "React Router", "Context API"],
-    image: "/images/audiophile-preview.png",
+    image: "images/audiophile-preview.png",
     live: "https://audiophile-ecommercemine.vercel.app/",
     github: "https://github.com/Dev-sadeeq/audiophile-ecommerce",
   },
@@ -19,7 +19,7 @@ const projects = [
     description:
       "An immersive space tourism website featuring destination exploration, crew profiles and spacecraft information.",
     technologies: ["JavaScript", "HTML", "CSS"],
-    image: "/images/space-tourism-preview.jpeg",
+    image: "images/space-tourism-preview.jpeg",
     live: "https://space-tourism-website-pied.vercel.app/",
     github: "https://github.com/Dev-sadeeq/space-tourism-website",
   },
@@ -29,7 +29,7 @@ const projects = [
     description:
       "A weather application that presents weather conditions and forecasts through a clean, responsive interface.",
     technologies: ["JavaScript", "HTML", "CSS", "API"],
-    image: "/images/weather-app-preview.png",
+    image: "images/weather-app-preview.png",
     live: "https://dev-sadeeq.github.io/weather-app/",
     github: "https://github.com/Dev-sadeeq/weather-app",
   },
@@ -39,7 +39,7 @@ const projects = [
     description:
       "A modern digital banking landing page focused on responsive layouts, clear content and an intuitive user experience.",
     technologies: ["HTML", "CSS", "JavaScript"],
-    image: "/images/digitalbank-preview.png",
+    image: "images/digitalbank-preview.png",
     live: "https://dev-sadeeq.github.io/Digital-Bank-Landing-Page/",
     github: "https://github.com/Dev-sadeeq/Digital-Bank-Landing-Page",
   },
@@ -115,7 +115,7 @@ export default function Projects() {
                 className="group relative flex aspect-4/3 origin-top items-center justify-center overflow-hidden rounded-lg border border-current/10 bg-(--card-bg) transition-colors duration-500 hover:border-accent/40"
               >
                 <img
-                  src={project.image}
+                  src={`${import.meta.env.BASE_URL}${project.image}`}
                   alt={`${project.name} website preview`}
                   loading="lazy"
                   decoding="async"
