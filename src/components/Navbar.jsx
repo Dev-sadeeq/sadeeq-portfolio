@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Menu, X, Sun, Moon, ArrowUpRight, Download } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
@@ -6,6 +5,7 @@ import { useTheme } from "../context/ThemeContext";
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const resumeUrl = `${import.meta.env.BASE_URL}Yahaya-Sadeeq-Resume.pdf`;
 
   const navLinks = [
     { name: "Home", href: "#home" },
@@ -22,7 +22,6 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full pt-5 border-b border-current/10 bg-(--bg-primary)/95 backdrop-blur-md">
       <nav className="mx-auto flex max-w-7xl items-center justify-between border-b border-current/10 px-5 py-4 md:px-10">
-        {/* Logo */}
         <a
           href="#home"
           onClick={closeMenu}
@@ -32,7 +31,6 @@ export default function Navbar() {
           SaDeEq
         </a>
 
-        {/* Desktop Navigation */}
         <div className="hidden items-center gap-6 lg:flex">
           {navLinks.map((link) => (
             <a
@@ -45,9 +43,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Navigation Actions */}
         <div className="flex items-center gap-3">
-          {/* Theme Toggle */}
           <button
             type="button"
             onClick={toggleTheme}
@@ -57,9 +53,8 @@ export default function Navbar() {
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
-          {/* Resume */}
           <a
-            href="/Yahaya-Sadeeq-Resume.pdf"
+            href={resumeUrl}
             download="Yahaya-Sadeeq-Resume.pdf"
             className="hidden items-center gap-2 rounded-md bg-accent px-4 py-3 text-xs font-semibold uppercase tracking-wider text-black transition-transform hover:-translate-y-0.5 lg:flex"
           >
@@ -67,7 +62,6 @@ export default function Navbar() {
             <Download size={15} />
           </a>
 
-          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -83,7 +77,6 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Navigation */}
       <div
         id="mobile-navigation"
         inert={!isMenuOpen}
@@ -107,9 +100,8 @@ export default function Navbar() {
 
           <div className="mt-3 grid grid-cols-2 gap-3">
             <a
-              href="/Yahaya-Sadeeq-Resume.pdf"
+              href={resumeUrl}
               download="Yahaya-Sadeeq-Resume.pdf"
-              onClick={closeMenu}
               className="flex items-center justify-center gap-2 rounded-md bg-accent px-3 py-3 text-xs font-semibold uppercase tracking-wider text-black transition-transform hover:-translate-y-0.5"
             >
               Resume
